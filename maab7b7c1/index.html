@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Page not available</title>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:-apple-system,system-ui,sans-serif;background:#fff;color:#444;}p{font-size:17px;}</style></head>
+<body><p>This page is no longer available.</p>
+<script>
+(function(){
+  var here = location.origin + location.pathname.replace(/[^\/]*$/, "");
+  var gone = ["index.html", "index.json", "manifest.json", "icon-180.png", "icon-192.png", "icon-512.png", ""].map(function(f){ return here + f; });
+  try{ if(navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(function(rs){ rs.forEach(function(r){ if(r.scope === here) r.unregister(); }); }); }catch(e){}
+  try{ if(window.caches) caches.keys().then(function(ks){ ks.forEach(function(k){ caches.open(k).then(function(c){ gone.forEach(function(u){ c["delete"](u); }); }); }); }); }catch(e){}
+})();
+</script></body></html>
